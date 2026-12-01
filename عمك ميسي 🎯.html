@@ -1,0 +1,698 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>عمك ميسي 🎯</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:        #06060f;
+  --bg2:       #0b0b1a;
+  --bg3:       #101024;
+  --border:    #1c1c3a;
+  --border-h:  #9b30d0;
+  --pink:      #cc44ff;
+  --pink2:     #aa22ee;
+  --cyan:      #22ddff;
+  --cyan2:     #00bbdd;
+  --green:     #00e676;
+  --red:       #ff4444;
+  --yellow:    #ffd740;
+  --fg:        #dde0ff;
+  --fg2:       #8890bb;
+  --fg3:       #454870;
+  --glow-p:    0 0 24px #cc44ff55, 0 0 60px #cc44ff22;
+  --glow-c:    0 0 24px #22ddff44;
+  --glow-btn:  0 0 30px #cc44ff88, 0 2px 0 #aa22ee inset;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'Cairo', system-ui, sans-serif;
+  --r:         14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: env(safe-area-inset-top,0px) max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px));
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BG ORBS ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .18;
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.orb1 { width: 400px; height: 400px; background: var(--pink);  top: -120px; right: -100px; animation-delay: 0s; }
+.orb2 { width: 350px; height: 350px; background: var(--cyan);  bottom: -80px; left: -80px; animation-delay: -5s; }
+.orb3 { width: 200px; height: 200px; background: var(--pink2); top: 50%; left: 50%; margin: -100px; animation-delay: -9s; }
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,20px) scale(1.08); }
+}
+
+/* ── SCANLINES ── */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.07) 3px, rgba(0,0,0,.07) 4px);
+  pointer-events: none; z-index: 998;
+}
+
+/* ── MAIN WRAPPER ── */
+.wrap {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 440px;
+  padding: 0 max(16px, env(safe-area-inset-left,0px)) 48px;
+}
+
+/* ── HEADER ── */
+.header { text-align: center; padding: 48px 0 32px; }
+
+.logo-icon {
+  width: 72px; height: 72px;
+  margin: 0 auto 16px;
+  position: relative;
+}
+.logo-icon .ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  animation: spin 8s linear infinite;
+}
+.logo-icon .ring::before {
+  content: "";
+  position: absolute; inset: 3px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.logo-icon .inner {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem;
+  z-index: 1;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.logo-title {
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--cyan) 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px #cc44ff66);
+}
+
+.logo-sub {
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: var(--fg3);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ── CONTACT STRIP ── */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.contact a {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--r);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  border: 1px solid;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.contact a::before {
+  content: "";
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.contact a:hover::before { opacity: 1; }
+.contact a:hover { transform: translateY(-2px); }
+
+.btn-wa {
+  background: #0a2318;
+  border-color: #25d36644;
+  color: #25d366;
+}
+.btn-wa::before { background: radial-gradient(circle at center, #25d36618, transparent 70%); }
+.btn-wa:hover { border-color: #25d366; box-shadow: 0 0 20px #25d36633; }
+
+.btn-tg {
+  background: #0a1828;
+  border-color: #229ED944;
+  color: #229ED9;
+}
+.btn-tg::before { background: radial-gradient(circle at center, #229ED918, transparent 70%); }
+.btn-tg:hover { border-color: #229ED9; box-shadow: 0 0 20px #229ED933; }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,0,0,.5);
+}
+.card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
+  opacity: .6;
+}
+
+/* ── STEPS ── */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 28px;
+}
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  position: relative;
+}
+/* connector line */
+.step-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: calc(-50% + 14px);
+  width: calc(100% - 28px);
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.step-item.done:not(:last-child)::after,
+.step-item.active:not(:last-child)::after {
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+}
+
+.step-dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--fg3);
+  background: var(--bg2);
+  position: relative; z-index: 1;
+  transition: all .3s;
+}
+.step-item.active .step-dot {
+  border-color: var(--pink);
+  color: var(--pink);
+  box-shadow: var(--glow-p);
+  background: #cc44ff11;
+}
+.step-item.done .step-dot {
+  border-color: var(--green);
+  color: var(--green);
+  background: #00e67611;
+}
+.step-label {
+  font-size: .68rem;
+  color: var(--fg3);
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+.step-item.active .step-label { color: var(--pink); }
+.step-item.done  .step-label  { color: var(--green); }
+
+/* ── SECTION VISIBILITY ── */
+.sec { display: none; }
+.sec.show { display: block; }
+
+/* ── LABEL ── */
+.field-label {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan2);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ── INPUT ── */
+input, select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: .95rem;
+  outline: none;
+  transition: all .2s;
+  margin-bottom: 18px;
+  appearance: none;
+}
+input:focus, select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px #cc44ff18, var(--glow-p);
+  background: #0d0d20;
+}
+input::placeholder { color: var(--fg3); }
+
+/* code input special */
+#inp-code {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  padding: 18px;
+  font-weight: 600;
+}
+
+/* ── MSG ── */
+.msg {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: .85rem;
+  text-align: center;
+  margin-bottom: 16px;
+  display: none;
+  font-weight: 600;
+}
+.msg.ok  { background: #00e67614; border: 1px solid #00e67644; color: var(--green); display: block; }
+.msg.err { background: #ff444414; border: 1px solid #ff444444; color: var(--red);   display: block; }
+
+/* ── MAIN BUTTON ── */
+.btn-main {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink2) 100%);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: var(--glow-btn);
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-main::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #ffffff22, transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.btn-main:hover::before { opacity: 1; }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 0 40px #cc44ff99, 0 2px 0 #aa22ee inset; }
+.btn-main:active { transform: translateY(0); }
+.btn-main:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── SUBJECT SELECT CUSTOM ── */
+.select-wrap { position: relative; margin-bottom: 18px; }
+.select-wrap::after {
+  content: "▾";
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg3);
+  pointer-events: none;
+  font-size: .8rem;
+}
+.select-wrap select { margin-bottom: 0; }
+
+/* ── STEP 3: LIVE LOG ── */
+.status-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: .72rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.badge.running { background: #22ddff14; border: 1px solid #22ddff44; color: var(--cyan); }
+.badge.done    { background: #00e67614; border: 1px solid #00e67644; color: var(--green); }
+.badge.error   { background: #ff444414; border: 1px solid #ff444444; color: var(--red); }
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--pink);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+.spinner.show { display: block; }
+
+.log-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.9;
+  color: #66ffaa;
+  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.log-box.show { display: block; }
+.log-box::-webkit-scrollbar { width: 4px; }
+.log-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.log-line { animation: fadeup .25s ease both; }
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── DONE STATE ── */
+.done-box {
+  text-align: center;
+  padding: 20px 0 4px;
+  display: none;
+}
+.done-box.show { display: block; }
+.done-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.done-title { font-size: 1.1rem; font-weight: 900; color: var(--green); margin-bottom: 4px; }
+.done-sub   { font-size: .82rem; color: var(--fg2); }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  padding: 28px 0 0;
+  color: var(--fg3);
+  font-size: .75rem;
+  line-height: 2;
+}
+.footer a { color: var(--pink); text-decoration: none; }
+.footer .divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 16px;
+  color: var(--border);
+  font-size: .6rem;
+}
+.footer .divider::before,
+.footer .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .logo-title { font-size: 2rem; }
+  .card { padding: 20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BG ORBS -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-icon">
+      <div class="ring"></div>
+      <div class="inner">🎯</div>
+    </div>
+    <div class="logo-title">عمك ميسي</div>
+    <div class="logo-sub">QUREO AUTO-SOLVER · v2</div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact">
+    <a class="btn-wa" href="https://wa.me/201024846935?s=t" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      واتساب
+    </a>
+    <a class="btn-tg" href="https://t.me/Risky_Cheat" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      تيليجرام
+    </a>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- STEPS INDICATOR -->
+    <div class="steps" id="steps-bar">
+      <div class="step-item active" id="si1">
+        <div class="step-dot">1</div>
+        <div class="step-label">الكود</div>
+      </div>
+      <div class="step-item" id="si2">
+        <div class="step-dot">2</div>
+        <div class="step-label">بياناتك</div>
+      </div>
+      <div class="step-item" id="si3">
+        <div class="step-dot">3</div>
+        <div class="step-label">التنفيذ</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: CODE -->
+    <div class="sec show" id="sec1">
+      <div class="msg" id="msg1"></div>
+      <label class="field-label" for="inp-code">كود التفعيل</label>
+      <input id="inp-code" type="text" placeholder="XXXXXXXX"
+             maxlength="8" autocomplete="off" inputmode="text"/>
+      <button class="btn-main" onclick="validateCode()">
+        🔑 &nbsp; تحقق من الكود
+      </button>
+    </div>
+
+    <!-- SECTION 2: CREDENTIALS -->
+    <div class="sec" id="sec2">
+      <div class="msg" id="msg2"></div>
+      <label class="field-label" for="inp-sid">Student ID</label>
+      <input id="inp-sid" type="text" placeholder="رقم الطالب" autocomplete="off"/>
+      <label class="field-label" for="inp-pass">Password</label>
+      <input id="inp-pass" type="password" placeholder="كلمة المرور" autocomplete="current-password"/>
+      <label class="field-label" for="inp-sub">المادة</label>
+      <div class="select-wrap">
+        <select id="inp-sub">
+          <option value="all">🎯 الكل — JS + Python + Financial</option>
+          <option value="js">📜 JavaScript فقط</option>
+          <option value="py">🐍 Python فقط</option>
+          <option value="fl">💰 Financial Literacy فقط</option>
+        </select>
+      </div>
+      <button class="btn-main" id="btn-solve" onclick="startSolve()">
+        🚀 &nbsp; ابدأ الحل
+      </button>
+    </div>
+
+    <!-- SECTION 3: LIVE LOG -->
+    <div class="sec" id="sec3">
+      <div class="status-row">
+        <div class="spinner" id="spinner"></div>
+        <div class="badge running" id="status-badge">جارٍ التنفيذ...</div>
+      </div>
+      <div class="log-box" id="log-box"></div>
+      <div class="done-box" id="done-box">
+        <div class="done-icon">✅</div>
+        <div class="done-title">خلص بنجاح!</div>
+        <div class="done-sub">تم حل الكورس بالكامل — راجع Qureo 🎓</div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="divider">MESSI SYSTEM</div>
+    للحصول على كود تواصل مع
+    <a href="https://t.me/Risky_Cheat" target="_blank">@Risky_Cheat</a>
+    <br>
+    Powered by <span style="color:var(--pink);font-weight:700">عمك ميسي 🎯</span>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+// ← PUT YOUR RENDER BACKEND URL HERE (no trailing slash)
+const API = "https://messi-backend.onrender.com";
+
+let activeCode = "";
+let sessionId  = "";
+let pollTimer  = null;
+let lastLogLen = 0;
+
+// ── STEPS ──
+function goStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById("sec" + i).classList.toggle("show", i === n);
+    const si = document.getElementById("si" + i);
+    si.classList.remove("active","done");
+    if (i < n) si.classList.add("done");
+    if (i === n) si.classList.add("active");
+  });
+}
+
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + type;
+}
+
+// ── STEP 1 ──
+async function validateCode() {
+  const code = document.getElementById("inp-code").value.trim().toUpperCase();
+  if (!code) { showMsg("msg1","أدخل الكود أولاً","err"); return; }
+  showMsg("msg1","جارٍ التحقق...","ok");
+  try {
+    const r = await fetch(`${API}/api/validate`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code})
+    });
+    const data = await r.json();
+    if (data.ok) {
+      activeCode = code;
+      showMsg("msg1", data.msg, "ok");
+      setTimeout(() => goStep(2), 600);
+    } else {
+      showMsg("msg1", data.msg, "err");
+    }
+  } catch(e) {
+    showMsg("msg1","خطأ في الاتصال بالسيرفر ❌","err");
+  }
+}
+
+// ── STEP 2 ──
+async function startSolve() {
+  const student_id = document.getElementById("inp-sid").value.trim();
+  const password   = document.getElementById("inp-pass").value.trim();
+  const subject    = document.getElementById("inp-sub").value;
+  if (!student_id || !password) { showMsg("msg2","أدخل ID وكلمة المرور","err"); return; }
+  document.getElementById("btn-solve").disabled = true;
+  showMsg("msg2","جارٍ الإرسال...","ok");
+  try {
+    const r = await fetch(`${API}/api/solve`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code:activeCode, student_id, password, subject})
+    });
+    const data = await r.json();
+    if (data.ok) {
+      sessionId = data.session_id;
+      goStep(3);
+      document.getElementById("spinner").classList.add("show");
+      document.getElementById("log-box").classList.add("show");
+      pollTimer = setInterval(pollStatus, 3000);
+      pollStatus();
+    } else {
+      showMsg("msg2", data.msg, "err");
+      document.getElementById("btn-solve").disabled = false;
+    }
+  } catch(e) {
+    showMsg("msg2","خطأ في الاتصال ❌","err");
+    document.getElementById("btn-solve").disabled = false;
+  }
+}
+
+// ── STEP 3 POLL ──
+async function pollStatus() {
+  try {
+    const r    = await fetch(`${API}/api/status/${sessionId}`);
+    const data = await r.json();
+    if (!data.ok) return;
+
+    const lines = (data.log||"").split("\n").filter(Boolean);
+    const box   = document.getElementById("log-box");
+    for (let i = lastLogLen; i < lines.length; i++) {
+      const d = document.createElement("div");
+      d.className = "log-line";
+      d.textContent = lines[i];
+      box.appendChild(d);
+    }
+    lastLogLen = lines.length;
+    box.scrollTop = box.scrollHeight;
+
+    const badge   = document.getElementById("status-badge");
+    const spinner = document.getElementById("spinner");
+    const doneBox = document.getElementById("done-box");
+
+    if (data.status === "done") {
+      badge.textContent = "✅ اكتمل";
+      badge.className   = "badge done";
+      spinner.classList.remove("show");
+      doneBox.classList.add("show");
+      clearInterval(pollTimer);
+    } else if (data.status === "error") {
+      badge.textContent = "❌ خطأ";
+      badge.className   = "badge error";
+      spinner.classList.remove("show");
+      clearInterval(pollTimer);
+    }
+  } catch(e) {}
+}
+
+// ── ENTER KEY ──
+document.getElementById("inp-code").addEventListener("keydown", e => {
+  if (e.key === "Enter") validateCode();
+});
+</script>
+</body>
+</html>
+
+</body></html>
